@@ -13,12 +13,17 @@ const GROUP_ID = 4795028;
 
 app.use(express.static(path.join(__dirname, 'public')));
 
+let lastGoodRoblox = null;
+
 app.get('/api/roblox', async (_req, res) => {
   res.setHeader('Cache-Control', 'no-store');
 
   const fetchJson = async (url) => {
     try {
-      const r = await fetch(url, { signal: AbortSignal.timeout(8000) });
+      const r = await fetch(url, {
+        headers: { Accept: 'application/json' },
+        signal: AbortSignal.timeout(8000),
+      });
       if (!r.ok) return null;
       return await r.json();
     } catch {
@@ -33,16 +38,22 @@ app.get('/api/roblox', async (_req, res) => {
     fetchJson(`https://games.roblox.com/v2/groups/${GROUP_ID}/games?accessFilter=2&limit=50`),
   ]);
 
-  const game = gamesRes?.data?.[0] ?? null;
+  const game = gamesRes?.data?.[0] ?? lastGoodRoblox?.game ?? null;
   const groupV2 = groupV2Res?.data?.[0] ?? null;
   const group = groupV2 ?? (groupV1Res ? {
     id: groupV1Res.id,
     name: groupV1Res.name,
     description: groupV1Res.description,
     created: groupV1Res.created,
-  } : null);
-  const memberCount = groupV1Res?.memberCount ?? null;
-  const groupGames = Array.isArray(groupGamesRes?.data) ? groupGamesRes.data : null;
+  } : lastGoodRoblox?.group ?? null);
+  const memberCount = groupV1Res?.memberCount ?? lastGoodRoblox?.memberCount ?? null;
+  const groupGames = Array.isArray(groupGamesRes?.data)
+    ? groupGamesRes.data
+    : lastGoodRoblox?.groupGames ?? null;
+
+  if (gamesRes?.data?.[0] && group && memberCount != null && Array.isArray(groupGamesRes?.data)) {
+    lastGoodRoblox = { game, group, memberCount, groupGames };
+  }
 
   res.json({ game, group, memberCount, groupGames });
 });
