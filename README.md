@@ -1,11 +1,30 @@
-<div align="center">
+# Is Tableboard Studios making Project 2027?
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+The yes-or-no answer key for Roblox **Tableboard Studios** (developers of **Cruise Ship Simulator**) and their next project, **Project 2027**.
 
-  <h1>Built with AI Studio</h2>
+One file, plain HTML/CSS/JS, no build step. Open `index.html` and it answers the question live:
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+- **The overall YES/NO** comes from the Tableboard Studios Roblox group's own description. While it lists *Project 2027 (2027)* under Current Games, the page says **YES**. If that ever disappears, it says **NO** on its own.
+- Every check in the answer key reads the **Roblox API in real time** from the browser (game stats, group description, member count), with a CORS-friendly mirror and a fallback.
+- Live panel: visits, players right now, favorites, group members, last update, group founding date.
+- Refreshes every 60 seconds.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Run it
 
-</div>
+Open `index.html` in a browser, or serve it:
+
+```
+python3 -m http.server 8080
+```
+
+## Deploy on GitHub Pages
+
+Settings → Pages → Deploy from branch → `main` → `/ (root)`.
+
+---
+
+Made by Roblox Tableboard Studios. Not affiliated with Roblox Corporation.
+
+## Addon: the Dec 11 announcement
+
+The page carries the full next-project announcement from Lead Developer & CEO Bryce_TBS posted in the Tableboard Studios Discord on Dec 11, 2026: the 6-second lighthouse teaser, "Are you ready for our next project? We sure are!", credits to Senior Developers @gt_awsomejos and @Dxrq1, the @Game Development Pings tag, and the reaction counts. The live yes/no answer key and real-time Roblox data above it are unchanged.

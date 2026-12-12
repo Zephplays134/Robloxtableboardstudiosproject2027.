@@ -1,0 +1,16 @@
+{
+  "name": "project-2027-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A live yes-or-no answer key for Roblox Tableboard Studios' Project 2027, computed in real time from Roblox API data.",
+  "scripts": {
+    "dev": "node server.js",
+    "build": "node --check server.js",
+    "start": "node server.js",
+    "lint": "node --check server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
